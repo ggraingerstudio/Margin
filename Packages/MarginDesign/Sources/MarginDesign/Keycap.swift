@@ -27,20 +27,13 @@ public struct Keycap: View {
             .accessibilityLabel(Self.spokenName(for: key))
     }
 
+    private static let spokenNames: [String: String] = [
+        "⌘": "Command", "⌥": "Option", "⇧": "Shift", "⌃": "Control",
+        "↵": "Return", "⏎": "Return", "⌫": "Delete", "⎋": "Escape",
+        "→": "Right arrow", "←": "Left arrow", "↑": "Up arrow", "↓": "Down arrow",
+    ]
+
     static func spokenName(for key: String) -> String {
-        switch key {
-        case "⌘": "Command"
-        case "⌥": "Option"
-        case "⇧": "Shift"
-        case "⌃": "Control"
-        case "↵", "⏎": "Return"
-        case "⌫": "Delete"
-        case "⎋": "Escape"
-        case "→": "Right arrow"
-        case "←": "Left arrow"
-        case "↑": "Up arrow"
-        case "↓": "Down arrow"
-        default: key
-        }
+        spokenNames[key] ?? key
     }
 }

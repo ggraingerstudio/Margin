@@ -52,63 +52,82 @@ public enum MarginButtonKind: Hashable, Sendable {
 
     /// Colors and border for `state`, exactly as in the Figma variants.
     public func appearance(_ state: InteractionState) -> ButtonAppearance {
-        switch (self, state) {
-        case (.icon, .default):
-            ButtonAppearance(background: .bgRaised, foreground: .textPrimary)
-        case (.icon, .hover):
-            ButtonAppearance(background: .stateHover, foreground: .textPrimary)
-        case (.icon, .pressed):
-            ButtonAppearance(background: .statePressed, foreground: .textPrimary, border: .borderRule, borderWidth: 1)
-        case (.primary, .default):
-            ButtonAppearance(background: .accentHighlighter, foreground: .bgInk)
-        case (.primary, .hover):
-            ButtonAppearance(background: .accentHover, foreground: .bgInk)
-        case (.primary, .pressed):
-            ButtonAppearance(background: .accentPressed, foreground: .bgInk)
-        // Selected pills look the same in both contexts; Figma only defines the Panel variant.
-        case (.navPill(_, true), .default):
-            ButtonAppearance(background: .textPrimary, foreground: .bgInk)
-        case (.navPill(_, true), .hover):
-            ButtonAppearance(background: .stateSelectedHover, foreground: .bgInk)
-        case (.navPill(_, true), .pressed):
-            ButtonAppearance(background: .stateSelectedPressed, foreground: .bgInk)
-        case (.navPill(.panel, false), .default):
-            ButtonAppearance(background: .bgRaised, foreground: .textMuted)
-        case (.navPill(.panel, false), .hover):
-            ButtonAppearance(background: .stateHover, foreground: .textPrimary)
-        case (.navPill(.panel, false), .pressed):
-            ButtonAppearance(background: .statePressed, foreground: .textPrimary, border: .borderRule, borderWidth: 1)
-        case (.navPill(.float, false), .default):
-            ButtonAppearance(background: .bgNotch, foreground: .textPrimary)
-        case (.navPill(.float, false), .hover):
-            ButtonAppearance(background: .bgRaised, foreground: .textPrimary)
-        case (.navPill(.float, false), .pressed):
-            ButtonAppearance(background: .bgInk, foreground: .textPrimary, border: .borderRule, borderWidth: 1)
-        // Selected (Home showing) adds a 1.5 pt light ring; Figma only defines the Panel variant.
-        case (.logo(_, true), .default):
-            ButtonAppearance(background: .bgRaised, foreground: .textPrimary, border: .textPrimary, borderWidth: 1.5)
-        case (.logo(_, true), .hover):
-            ButtonAppearance(background: .stateHover, foreground: .textPrimary, border: .textPrimary, borderWidth: 1.5)
-        case (.logo(_, true), .pressed):
-            ButtonAppearance(
-                background: .statePressed,
-                foreground: .textPrimary,
-                border: .textPrimary,
-                borderWidth: 1.5
-            )
-        case (.logo(.panel, false), .default):
-            ButtonAppearance(background: .bgRaised, foreground: .textPrimary)
-        case (.logo(.panel, false), .hover):
-            ButtonAppearance(background: .stateHover, foreground: .textPrimary)
-        case (.logo(.panel, false), .pressed):
-            ButtonAppearance(background: .statePressed, foreground: .textPrimary, border: .borderRule, borderWidth: 1)
-        case (.logo(.float, false), .default):
-            ButtonAppearance(background: .bgNotch, foreground: .textPrimary)
-        case (.logo(.float, false), .hover):
-            ButtonAppearance(background: .bgRaised, foreground: .textPrimary)
-        case (.logo(.float, false), .pressed):
-            ButtonAppearance(background: .bgInk, foreground: .textPrimary, border: .borderRule, borderWidth: 1)
+        switch self {
+        case .icon: Self.icon(state)
+        case .primary: Self.primary(state)
+        case let .navPill(context, selected): Self.navPill(context, selected: selected, state)
+        case let .logo(context, selected): Self.logo(context, selected: selected, state)
         }
+    }
+
+    private static func icon(_ state: InteractionState) -> ButtonAppearance {
+        switch state {
+        case .default: ButtonAppearance(background: .bgRaised, foreground: .textPrimary)
+        case .hover: ButtonAppearance(background: .stateHover, foreground: .textPrimary)
+        case .pressed: pressedWithRule(.statePressed)
+        }
+    }
+
+    private static func primary(_ state: InteractionState) -> ButtonAppearance {
+        switch state {
+        case .default: ButtonAppearance(background: .accentHighlighter, foreground: .bgInk)
+        case .hover: ButtonAppearance(background: .accentHover, foreground: .bgInk)
+        case .pressed: ButtonAppearance(background: .accentPressed, foreground: .bgInk)
+        }
+    }
+
+    /// Selected pills look the same in both contexts; Figma only defines the Panel variant.
+    private static func navPill(
+        _ context: ButtonContext,
+        selected: Bool,
+        _ state: InteractionState
+    ) -> ButtonAppearance {
+        guard selected else {
+            return unselected(context, state, panelDefaultForeground: .textMuted)
+        }
+        switch state {
+        case .default: return ButtonAppearance(background: .textPrimary, foreground: .bgInk)
+        case .hover: return ButtonAppearance(background: .stateSelectedHover, foreground: .bgInk)
+        case .pressed: return ButtonAppearance(background: .stateSelectedPressed, foreground: .bgInk)
+        }
+    }
+
+    /// Selected (Home showing) adds a 1.5 pt light ring; Figma only defines the Panel variant.
+    private static func logo(_ context: ButtonContext, selected: Bool, _ state: InteractionState) -> ButtonAppearance {
+        guard selected else {
+            return unselected(context, state, panelDefaultForeground: .textPrimary)
+        }
+        let background: ColorToken = switch state {
+        case .default: .bgRaised
+        case .hover: .stateHover
+        case .pressed: .statePressed
+        }
+        return ButtonAppearance(
+            background: background,
+            foreground: .textPrimary,
+            border: .textPrimary,
+            borderWidth: 1.5
+        )
+    }
+
+    /// Unselected Nav Pill and Logo share their backgrounds; only the Panel default label color differs.
+    private static func unselected(
+        _ context: ButtonContext,
+        _ state: InteractionState,
+        panelDefaultForeground: ColorToken
+    ) -> ButtonAppearance {
+        switch (context, state) {
+        case (.panel, .default): ButtonAppearance(background: .bgRaised, foreground: panelDefaultForeground)
+        case (.panel, .hover): ButtonAppearance(background: .stateHover, foreground: .textPrimary)
+        case (.panel, .pressed): pressedWithRule(.statePressed)
+        case (.float, .default): ButtonAppearance(background: .bgNotch, foreground: .textPrimary)
+        case (.float, .hover): ButtonAppearance(background: .bgRaised, foreground: .textPrimary)
+        case (.float, .pressed): pressedWithRule(.bgInk)
+        }
+    }
+
+    private static func pressedWithRule(_ background: ColorToken) -> ButtonAppearance {
+        ButtonAppearance(background: background, foreground: .textPrimary, border: .borderRule, borderWidth: 1)
     }
 }
 
