@@ -12,6 +12,9 @@ Margin is a native macOS to-do and notes app that lives in a panel growing out o
 | How should it behave? What's in scope? | [`docs/SPEC.md`](docs/SPEC.md) | **The spec wins on behavior.** |
 | What should I work on? | Linear, project "Margin", team GGS | **One issue per PR.** |
 | Why was X chosen? | [`docs/decisions/`](docs/decisions) | Add a record when you make a lasting choice. |
+| How should an animation, hover or press feel? | Walkthrough trailer ([`docs/walkthrough/`](docs/walkthrough), Figma `103:6790`) | **Reference for motion and interaction feel only.** It isn't 1:1 with the app: never take behavior or scope from it. |
+
+Sharing (L6) and other post-1.0 features are out of scope until their milestone. Don't build for them early.
 
 If the code, the spec and Figma disagree, stop and ask (or open an issue). Don't guess.
 
