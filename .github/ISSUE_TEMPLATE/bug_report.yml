@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in Margin doesn't work as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Press ⌥Space
+        2. Type "…"
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Margin version or commit
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: macOS 15.2, MacBook Pro 14" (M3)
+    validations:
+      required: true
+  - type: dropdown
+    id: display
+    attributes:
+      label: Display
+      options:
+        - Built-in display with notch
+        - Built-in display without notch
+        - External display
+        - Several displays
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or recording
+      description: Drag files here if the bug is visual.

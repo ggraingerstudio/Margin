@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an idea for Margin
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Margin aims to stay small: one keystroke away, no required fields, and it points to tickets rather than replacing them. Check `docs/SPEC.md` for what is planned and what is out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: How you'd like Margin to handle it.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've tried
