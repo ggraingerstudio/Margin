@@ -11,7 +11,7 @@
 --semicolons never
 --stripunusedargs closure-only
 --self remove
---importgrouping alpha
+--importgrouping testable-last
 --header strip
 
 # Keep `// MARK:` and doc comments as written.

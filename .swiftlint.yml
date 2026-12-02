@@ -20,7 +20,6 @@ opt_in_rules:
   - implicitly_unwrapped_optional
   - modifier_order
   - redundant_type_annotation
-  - sorted_imports
 
 line_length:
   warning: 120
